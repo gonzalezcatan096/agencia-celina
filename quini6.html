@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#bf360c">
+<title>Quini 6 — La Esquina de Celina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+:root {
+  --org:   #e65100;
+  --org2:  #f57c00;
+  --orgp:  #fff3e0;
+  --gold:  #f9a825;
+  --goldp: #fff8e1;
+  --green: #2e7d32;
+  --red:   #c62828;
+  --g100:  #f5f5f5;
+  --g200:  #e0e0e0;
+  --g400:  #bdbdbd;
+  --g600:  #757575;
+  --g800:  #424242;
+  --blk:   #1a1a1a;
+  --wht:   #fff;
+  --cream: #fdf6ee;
+  --bg:    #fef3e8;
+}
+html { background:var(--bg); }
+body { font-family:'DM Sans',sans-serif; background:var(--bg); color:var(--blk); min-height:100vh; -webkit-font-smoothing:antialiased; font-size:16px; }
+
+/* ── HEADER ── */
+.hdr { background:linear-gradient(135deg,#bf360c,#e65100); height:58px; padding:0 14px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:50; box-shadow:0 2px 8px rgba(0,0,0,0.25); }
+.hdr-back { display:flex; align-items:center; gap:5px; background:rgba(255,255,255,0.18); color:white; font-size:14px; font-weight:500; padding:8px 14px; border-radius:100px; text-decoration:none; }
+.hdr-back svg { width:15px; height:15px; }
+.hdr-logo { display:flex; flex-direction:column; align-items:flex-end; }
+.hdr-q { font-size:20px; font-weight:900; color:white; font-style:italic; line-height:1; }
+.hdr-q span { color:#ffd54f; }
+.hdr-sub { font-size:9px; color:rgba(255,255,255,0.7); letter-spacing:0.05em; }
+.hdr-ph { width:80px; }
+
+main { padding-bottom:110px; }
+
+/* ── CARD ── */
+.card { background:var(--wht); border-radius:16px; margin:10px 12px; overflow:hidden; box-shadow:0 1px 5px rgba(0,0,0,0.08); }
+.card-hdr { padding:13px 16px 11px; border-bottom:1px solid var(--g200); display:flex; align-items:center; justify-content:space-between; }
+.card-title { font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--g600); }
+
+/* ── POZO ── */
+.pozo-card { background:var(--cream); border-radius:16px; margin:10px 12px; padding:16px 18px; box-shadow:0 1px 5px rgba(0,0,0,0.08); display:flex; align-items:center; gap:14px; }
+.pozo-ico { font-size:28px; flex-shrink:0; }
+.pozo-info { flex:1; }
+.pozo-lbl { font-size:10px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--org); margin-bottom:3px; }
+.pozo-val { font-size:26px; font-weight:700; color:var(--blk); line-height:1; }
+.pozo-val.loading { font-size:16px; color:var(--g600); }
+.pozo-right { text-align:right; flex-shrink:0; }
+.pozo-sorteo { font-size:12px; font-weight:600; color:var(--g600); }
+.pozo-dias { font-size:11px; color:var(--g400); margin-top:2px; }
+.pozo-link { font-size:11px; color:var(--org); text-decoration:underline; cursor:pointer; margin-top:3px; display:block; }
+
+/* ── GRILLA ── */
+.grid-card { background:var(--cream); }
+.grid-header { padding:14px 16px 12px; display:flex; align-items:flex-start; justify-content:space-between; }
+.grid-title { font-size:17px; font-weight:700; color:var(--blk); }
+.grid-sub { font-size:12px; color:var(--g600); margin-top:2px; }
+.grid-actions { display:flex; gap:8px; align-items:flex-start; }
+.btn-azar {
+  display:flex; align-items:center; gap:6px;
+  background:var(--wht); border:1.5px solid var(--g200);
+  color:var(--g800); font-family:'DM Sans',sans-serif;
+  font-size:13px; font-weight:600; padding:8px 14px;
+  border-radius:100px; cursor:pointer; transition:all 0.15s;
+}
+.btn-azar:active { transform:scale(0.97); background:var(--g100); }
+.num-count-badge {
+  min-width:36px; height:36px; border-radius:50%;
+  background:var(--g100); border:2px solid var(--g200);
+  display:flex; align-items:center; justify-content:center;
+  font-size:15px; font-weight:700; color:var(--g600);
+  transition:all 0.2s;
+}
+.num-count-badge.full { background:var(--org); border-color:var(--org); color:white; }
+
+.num-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; padding:0 12px 14px; }
+.num-btn {
+  aspect-ratio:1; border-radius:50%; border:none;
+  background:var(--wht); color:var(--blk);
+  font-family:'DM Sans',sans-serif; font-size:13px; font-weight:600;
+  cursor:pointer; transition:all 0.15s; display:flex;
+  align-items:center; justify-content:center;
+  box-shadow:0 1px 3px rgba(0,0,0,0.08);
+}
+.num-btn:active { transform:scale(0.92); }
+.num-btn.sel { background:var(--org); color:white; box-shadow:0 2px 6px rgba(230,81,0,0.35); transform:scale(1.05); }
+
+.selected-nums { margin:0 12px 14px; display:flex; flex-wrap:wrap; gap:6px; min-height:36px; }
+.sel-chip {
+  background:var(--org); color:white;
+  font-size:14px; font-weight:700; padding:6px 14px;
+  border-radius:100px; animation:popIn 0.15s ease;
+}
+@keyframes popIn { from{transform:scale(0.7);opacity:0} to{transform:scale(1);opacity:1} }
+.sel-placeholder { font-size:13px; color:var(--g400); font-style:italic; padding:8px 4px; }
+
+/* ── PREMIOS ── */
+.premios-card { }
+.premios-toggle { display:flex; align-items:center; justify-content:space-between; padding:16px; cursor:pointer; user-select:none; }
+.premios-toggle-left { display:flex; align-items:center; gap:8px; }
+.premios-ico { font-size:18px; }
+.premios-lbl { font-size:15px; font-weight:600; color:var(--org); }
+.premios-chevron { transition:transform 0.2s; font-size:14px; color:var(--g600); }
+.premios-chevron.open { transform:rotate(180deg); }
+.premios-body { display:none; padding:0 16px 16px; }
+.premios-body.open { display:block; }
+.premios-section { margin-bottom:16px; }
+.premios-section-title { font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--org); margin-bottom:10px; }
+.premio-row { display:flex; align-items:flex-start; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--g100); gap:10px; }
+.premio-row:last-child { border-bottom:none; }
+.premio-left { }
+.premio-aciertos { font-size:15px; font-weight:600; color:var(--blk); }
+.premio-nota { font-size:12px; color:var(--g600); margin-top:2px; }
+.premio-tipo { font-size:14px; font-weight:700; color:var(--gold); white-space:nowrap; }
+.siempre-sale { background:var(--orgp); border-radius:10px; padding:12px 14px; margin-top:8px; }
+.siempre-title { font-size:13px; font-weight:700; color:var(--green); margin-bottom:4px; }
+.siempre-desc { font-size:13px; color:var(--g800); line-height:1.4; }
+.aviso-legal { background:var(--goldp); border-radius:10px; padding:10px 14px; margin-top:12px; display:flex; align-items:flex-start; gap:8px; font-size:12px; color:var(--g800); }
+
+/* ── BOTTOM ── */
+.btm { position:fixed; bottom:0; left:0; right:0; background:white; border-top:2px solid var(--g200); padding:12px 14px 20px; z-index:50; display:flex; align-items:center; gap:14px; }
+.btm-total { }
+.btm-total-lbl { font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--g600); }
+.btm-total-val { font-size:24px; font-weight:700; color:var(--blk); }
+.wa-btn {
+  flex:1; display:flex; align-items:center; justify-content:center; gap:8px;
+  padding:16px; border:none; border-radius:14px; font-family:'DM Sans',sans-serif;
+  font-size:15px; font-weight:700; background:var(--g200); color:var(--g400);
+  cursor:not-allowed; transition:all 0.2s;
+}
+.wa-btn.ok { background:#25d366; color:white; cursor:pointer; box-shadow:0 4px 14px rgba(37,211,102,0.35); }
+.wa-btn svg { width:18px; height:18px; flex-shrink:0; }
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <a href="index.html" class="hdr-back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 5l-7 7 7 7"/></svg>
+    Inicio
+  </a>
+  <div class="hdr-logo">
+    <div class="hdr-q">Quini <span>6</span></div>
+    <div class="hdr-sub">A 6 pasos de cumplir tus sueños</div>
+  </div>
+  <div class="hdr-ph"></div>
+</header>
+
+<main>
+
+  <!-- POZO -->
+  <div class="pozo-card">
+    <div class="pozo-ico">🏆</div>
+    <div class="pozo-info">
+      <div class="pozo-lbl">Pozo acumulado</div>
+      <div class="pozo-val loading" id="pozo-val">Cargando...</div>
+      <a class="pozo-link" href="https://www.loteriasantafe.gov.ar/index.php/resultados/quini-6" target="_blank" id="pozo-link" style="display:none">Ver monto oficial →</a>
+    </div>
+    <div class="pozo-right">
+      <div class="pozo-sorteo">Sorteo Completo</div>
+      <div class="pozo-dias">Miérc. y Dom.</div>
+    </div>
+  </div>
+
+  <!-- GRILLA -->
+  <div class="card grid-card">
+    <div class="grid-header">
+      <div>
+        <div class="grid-title">Elegí 6 números</div>
+        <div class="grid-sub" id="grid-sub">6 restantes · del 00 al 45</div>
+      </div>
+      <div class="grid-actions">
+        <button class="btn-azar" onclick="azar()">✨ Azar</button>
+        <div class="num-count-badge" id="count-badge">0</div>
+      </div>
+    </div>
+    <div class="selected-nums" id="selected-display">
+      <span class="sel-placeholder">Seleccioná 6 números para continuar</span>
+    </div>
+    <div class="num-grid" id="num-grid"></div>
+  </div>
+
+  <!-- PREMIOS -->
+  <div class="card premios-card">
+    <div class="premios-toggle" onclick="togglePremios()">
+      <div class="premios-toggle-left">
+        <span class="premios-ico">☆</span>
+        <span class="premios-lbl">Ver Premios e Información</span>
+      </div>
+      <span class="premios-chevron" id="chevron">▼</span>
+    </div>
+    <div class="premios-body" id="premios-body">
+      <div class="premios-section">
+        <div class="premios-section-title">Tradicional (Primer Sorteo y la Segunda)</div>
+        <div class="premio-row">
+          <div class="premio-left"><div class="premio-aciertos">6 aciertos</div><div class="premio-nota">Pozo acumulable si queda vacante</div></div>
+          <div class="premio-tipo">Primer Premio</div>
+        </div>
+        <div class="premio-row">
+          <div class="premio-left"><div class="premio-aciertos">5 aciertos</div></div>
+          <div class="premio-tipo" style="color:var(--g800)">Segundo Premio</div>
+        </div>
+        <div class="premio-row">
+          <div class="premio-left"><div class="premio-aciertos">4 aciertos</div></div>
+          <div class="premio-tipo" style="color:var(--g800)">Tercer Premio</div>
+        </div>
+      </div>
+      <div class="premios-section">
+        <div class="premios-section-title">Revancha</div>
+        <div class="premio-row">
+          <div class="premio-left"><div class="premio-aciertos">6 aciertos</div><div class="premio-nota">Pozo acumulable si queda vacante</div></div>
+          <div class="premio-tipo">Primer Premio</div>
+        </div>
+      </div>
+      <div class="siempre-sale">
+        <div class="siempre-title">✅ Siempre Sale</div>
+        <div class="siempre-desc">¡Siempre hay ganadores! El pozo se reparte entre quienes tengan la mayor cantidad de aciertos del sorteo.</div>
+      </div>
+      <div class="aviso-legal">
+        <span>⚠️</span>
+        <span>Premios sujetos a retención (Ley 20.630).</span>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- BOTTOM BAR -->
+<div class="btm">
+  <div class="btm-total">
+    <div class="btm-total-lbl">Total</div>
+    <div class="btm-total-val">$4.000</div>
+  </div>
+  <button class="wa-btn" id="wa-btn" onclick="enviarWA()">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Enviar jugada por WhatsApp
+  </button>
+</div>
+
+<script>
+const WA = '5491138674542';
+const SEP = '▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬';
+let selected = [];
+
+// ── FETCH POZO ──
+async function fetchPozo() {
+  const el = document.getElementById('pozo-val');
+  const linkEl = document.getElementById('pozo-link');
+  try {
+    // Intento 1: allorigins proxy
+    const res = await fetch(
+      'https://api.allorigins.win/raw?url=' + encodeURIComponent('https://www.loteriasantafe.gov.ar/index.php/resultados/quini-6'),
+      { signal: AbortSignal.timeout(8000) }
+    );
+    if (!res.ok) throw new Error('no ok');
+    const html = await res.text();
+
+    // Buscar montos tipo $5.500.000.000 o similares
+    const patterns = [
+      /pozo[^<]{0,200}\$([\d\.]+)/i,
+      /acumulado[^<]{0,200}\$([\d\.]+)/i,
+      /\$([\d]{1,3}(?:\.\d{3}){3,})/,  // $X.XXX.XXX.XXX
+    ];
+    for (const p of patterns) {
+      const m = html.match(p);
+      if (m) {
+        const raw = m[1].replace(/\./g,'');
+        const num = parseInt(raw);
+        if (!isNaN(num) && num > 1000000) {
+          el.textContent = '$' + num.toLocaleString('es-AR');
+          el.classList.remove('loading');
+          return;
+        }
+      }
+    }
+    throw new Error('parse fail');
+  } catch(e) {
+    el.textContent = 'Pozo variable';
+    el.classList.remove('loading');
+    linkEl.style.display = 'block';
+  }
+}
+
+// ── BUILD GRID ──
+function buildGrid() {
+  const grid = document.getElementById('num-grid');
+  for (let i = 0; i <= 45; i++) {
+    const lbl = i < 10 ? '0'+i : ''+i;
+    const btn = document.createElement('button');
+    btn.className = 'num-btn';
+    btn.textContent = lbl;
+    btn.id = 'nb-'+i;
+    btn.onclick = () => toggleNum(i);
+    grid.appendChild(btn);
+  }
+}
+
+function toggleNum(n) {
+  const idx = selected.indexOf(n);
+  if (idx > -1) {
+    selected.splice(idx, 1);
+  } else {
+    if (selected.length >= 6) return;
+    selected.push(n);
+  }
+  refreshGrid();
+}
+
+function refreshGrid() {
+  for (let i = 0; i <= 45; i++) {
+    const btn = document.getElementById('nb-'+i);
+    if (btn) btn.classList.toggle('sel', selected.includes(i));
+  }
+  const rem = 6 - selected.length;
+  document.getElementById('grid-sub').textContent =
+    rem > 0 ? `${rem} restante${rem!==1?'s':''} · del 00 al 45` : '¡6 números elegidos!';
+  const badge = document.getElementById('count-badge');
+  badge.textContent = selected.length;
+  badge.classList.toggle('full', selected.length === 6);
+
+  // Selected chips
+  const disp = document.getElementById('selected-display');
+  if (!selected.length) {
+    disp.innerHTML = '<span class="sel-placeholder">Seleccioná 6 números para continuar</span>';
+  } else {
+    const sorted = [...selected].sort((a,b)=>a-b);
+    disp.innerHTML = sorted.map(n => `<span class="sel-chip">${n<10?'0'+n:''+n}</span>`).join('');
+  }
+
+  document.getElementById('wa-btn').classList.toggle('ok', selected.length === 6);
+}
+
+function azar() {
+  selected = [];
+  const pool = Array.from({length:46},(_,i)=>i).sort(()=>Math.random()-0.5);
+  selected = pool.slice(0,6);
+  refreshGrid();
+}
+
+// ── PREMIOS ──
+function togglePremios() {
+  const body = document.getElementById('premios-body');
+  const chevron = document.getElementById('chevron');
+  body.classList.toggle('open');
+  chevron.classList.toggle('open');
+}
+
+// ── WHATSAPP ──
+function enviarWA() {
+  if (selected.length !== 6) return;
+  const sorted = [...selected].sort((a,b)=>a-b);
+  const nums = sorted.map(n=>n<10?'0'+n:''+n).join(' - ');
+  const msg = [
+    `⭐ *LA ESQUINA DE CELINA*`,
+    `_Quini 6 — Jugada recibida ✓_`,
+    ``,
+    `⭐${SEP}⭐`,
+    `🎯 *QUINI 6*`,
+    `⭐${SEP}⭐`,
+    ``,
+    `  📋 *Números elegidos:*`,
+    `  ${nums}`,
+    ``,
+    `━━━━━━━━━━━━━━━━━━━━━━━━━`,
+    `💰 *TOTAL: $4.000*`,
+    `━━━━━━━━━━━━━━━━━━━━━━━━━`,
+  ].join('\n');
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded', () => {
+  buildGrid();
+  fetchPozo();
+});
+</script>
+</body>
+</html>
