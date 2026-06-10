@@ -97,10 +97,12 @@ main { padding-bottom:110px; }
 
 .selected-nums { margin:0 12px 14px; display:flex; flex-wrap:wrap; gap:6px; min-height:36px; }
 .sel-chip {
-  background:var(--org); color:white;
-  font-size:14px; font-weight:700; padding:6px 14px;
+  background:white; color:var(--org); border:2px solid var(--org);
+  font-size:14px; font-weight:700; padding:5px 12px;
   border-radius:100px; animation:popIn 0.15s ease;
 }
+.btn-clear { display:none; align-items:center; gap:5px; background:white; border:1.5px solid #c62828; color:#c62828; font-family:'DM Sans',sans-serif; font-size:13px; font-weight:600; padding:8px 12px; border-radius:100px; cursor:pointer; }
+.btn-clear.show { display:flex; }
 @keyframes popIn { from{transform:scale(0.7);opacity:0} to{transform:scale(1);opacity:1} }
 .sel-placeholder { font-size:13px; color:var(--g400); font-style:italic; padding:8px 4px; }
 
@@ -180,6 +182,7 @@ main { padding-bottom:110px; }
         <div class="grid-sub" id="grid-sub">6 restantes · del 00 al 45</div>
       </div>
       <div class="grid-actions">
+        <button class="btn-clear" id="btn-clear" onclick="clearAll()">✕ Borrar</button>
         <button class="btn-azar" onclick="azar()">✨ Azar</button>
         <div class="num-count-badge" id="count-badge">0</div>
       </div>
@@ -255,27 +258,22 @@ let selected = [];
 // ── FETCH POZO ──
 async function fetchPozo() {
   const el = document.getElementById('pozo-val');
-  const linkEl = document.getElementById('pozo-link');
   try {
-    // Intento 1: allorigins proxy
     const res = await fetch(
       'https://api.allorigins.win/raw?url=' + encodeURIComponent('https://www.loteriasantafe.gov.ar/index.php/resultados/quini-6'),
       { signal: AbortSignal.timeout(8000) }
     );
-    if (!res.ok) throw new Error('no ok');
+    if (!res.ok) throw new Error();
     const html = await res.text();
-
-    // Buscar montos tipo $5.500.000.000 o similares
     const patterns = [
       /pozo[^<]{0,200}\$([\d\.]+)/i,
       /acumulado[^<]{0,200}\$([\d\.]+)/i,
-      /\$([\d]{1,3}(?:\.\d{3}){3,})/,  // $X.XXX.XXX.XXX
+      /\$([\d]{1,3}(?:\.\d{3}){3,})/,
     ];
     for (const p of patterns) {
       const m = html.match(p);
       if (m) {
-        const raw = m[1].replace(/\./g,'');
-        const num = parseInt(raw);
+        const num = parseInt(m[1].replace(/\./g,''));
         if (!isNaN(num) && num > 1000000) {
           el.textContent = '$' + num.toLocaleString('es-AR');
           el.classList.remove('loading');
@@ -283,11 +281,10 @@ async function fetchPozo() {
         }
       }
     }
-    throw new Error('parse fail');
+    throw new Error();
   } catch(e) {
-    el.textContent = 'Pozo variable';
+    el.textContent = 'Pozo acumulado millonario';
     el.classList.remove('loading');
-    linkEl.style.display = 'block';
   }
 }
 
@@ -338,7 +335,10 @@ function refreshGrid() {
   }
 
   document.getElementById('wa-btn').classList.toggle('ok', selected.length === 6);
+  document.getElementById('btn-clear').classList.toggle('show', selected.length > 0);
 }
+
+function clearAll() { selected = []; refreshGrid(); }
 
 function azar() {
   selected = [];

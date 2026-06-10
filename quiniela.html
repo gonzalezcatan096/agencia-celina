@@ -336,7 +336,7 @@ input.shake { border-color:var(--red) !important; animation:shk 0.4s ease; }
           <label class="jf-label">Valor $</label>
           <div class="jf-val-wrap">
             <span class="jf-val-sign">$</span>
-            <input type="text" inputmode="numeric" pattern="[0-9]*" class="jf-val-input" id="inp-val" placeholder="0" autocomplete="off">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" class="jf-val-input" id="inp-val" placeholder="0" autocomplete="off" onfocus="unformatVal(this)" onblur="formatVal(this)">
           </div>
         </div>
       </div>
@@ -488,6 +488,10 @@ function toggleRdb() {
   updatePreview(); updateWA();
 }
 
+// ── FORMATO MONTO ──
+function formatVal(el){ const n=parseInt(el.value.replace(/\./g,'')); if(!isNaN(n)&&n>0) el.value=n.toLocaleString('es-AR'); }
+function unformatVal(el){ el.value=el.value.replace(/\./g,''); }
+
 // ── JUGADAS ──
 function addJugada() {
   const numEl=document.getElementById('inp-num');
@@ -496,7 +500,7 @@ function addJugada() {
   let ok=true;
   if(!numEl.value.trim()){shake(numEl);ok=false;}
   if(!ubicEl.value){shake(ubicEl);ok=false;}
-  const val=parseInt(valEl.value);
+  const val=parseInt(valEl.value.replace(/\./g,''));
   if(!val||val<50){shake(valEl);ok=false;}
   if(!ok||jugadas.length>=16) return;
   jugadas.push({num:numEl.value.trim(), ubic:ubicEl.value, val});

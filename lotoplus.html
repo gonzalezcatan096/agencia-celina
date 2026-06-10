@@ -68,7 +68,9 @@ main { padding-bottom:110px; }
 .count-badge.full { background:var(--blue); border-color:var(--blue); color:white; }
 
 .sel-chips { margin:0 12px 12px; display:flex; flex-wrap:wrap; gap:6px; min-height:34px; }
-.sel-chip { background:var(--blue); color:white; font-size:14px; font-weight:700; padding:6px 12px; border-radius:100px; animation:pop 0.15s ease; }
+.sel-chip { background:white; color:var(--blue); border:2px solid var(--blue); font-size:14px; font-weight:700; padding:5px 12px; border-radius:100px; animation:pop 0.15s ease; }
+.btn-clear { display:none; align-items:center; gap:5px; background:white; border:1.5px solid #c62828; color:#c62828; font-family:'DM Sans',sans-serif; font-size:13px; font-weight:600; padding:8px 12px; border-radius:100px; cursor:pointer; }
+.btn-clear.show { display:flex; }
 .sel-placeholder { font-size:13px; color:var(--g400); font-style:italic; padding:6px 2px; }
 @keyframes pop { from{transform:scale(0.7);opacity:0} to{transform:scale(1);opacity:1} }
 
@@ -146,6 +148,7 @@ main { padding-bottom:110px; }
         <div class="grid-sub" id="grid-sub">6 restantes · del 00 al 45</div>
       </div>
       <div class="grid-actions">
+        <button class="btn-clear" id="btn-clear" onclick="clearAll()">✕ Borrar</button>
         <button class="btn-azar" onclick="azar()">✨ Azar</button>
         <div class="count-badge" id="count-badge">0</div>
       </div>
@@ -265,7 +268,9 @@ function refresh() {
   if(!selected.length){chips.innerHTML='<span class="sel-placeholder">Seleccioná 6 números</span>';}
   else{ const s=[...selected].sort((a,b)=>a-b); chips.innerHTML=s.map(n=>`<span class="sel-chip">${pad(n)}</span>`).join(''); }
   checkWA();
+  document.getElementById('btn-clear').classList.toggle('show', selected.length > 0);
 }
+function clearAll() { selected=[]; refresh(); }
 
 function azar() {
   selected=[]; const pool=Array.from({length:46},(_,i)=>i).sort(()=>Math.random()-0.5); selected=pool.slice(0,6);
