@@ -13,13 +13,15 @@
 :root{--pur:#4a148c;--pur2:#7b1fa2;--purp:#f3e5f5;--gold:#f9a825;--g100:#f5f5f5;--g200:#e0e0e0;--g400:#bdbdbd;--g600:#757575;--blk:#1a1a1a;--wht:#fff;--red:#c62828;}
 html{background:#f3e5f5;}
 body{font-family:'Poppins',sans-serif;background:#f3e5f5;color:var(--blk);min-height:100vh;-webkit-font-smoothing:antialiased;}
-.hdr{background:linear-gradient(135deg,#1a0050,#4a148c);height:58px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,0.25);}
+.hdr{background:linear-gradient(135deg,#1a0050,#4a148c);height:72px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,0.25);}
 .hdr-back{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,0.18);color:white;font-size:13px;font-weight:600;padding:8px 13px;border-radius:100px;text-decoration:none;}
 .hdr-back svg{width:14px;height:14px;}
 .hdr-center{text-align:center;}
 .hdr-agency{font-size:10px;font-weight:700;color:rgba(255,255,255,0.65);letter-spacing:0.08em;text-transform:uppercase;}
 .hdr-game{font-size:20px;font-weight:900;color:#f3e5f5;letter-spacing:0.02em;line-height:1;}
-.hdr-ph{width:80px;}
+.hdr-pozo{font-size:11px;font-weight:700;color:#ffd54f;margin-top:1px;}
+.hdr-img-wrap{width:46px;height:46px;flex-shrink:0;border-radius:10px;overflow:hidden;}
+.hdr-img-wrap img{width:100%;height:100%;object-fit:contain;background:rgba(255,255,255,0.1);border-radius:10px;}
 main{padding-bottom:120px;}
 .card{background:var(--wht);border-radius:16px;margin:10px 12px;overflow:hidden;box-shadow:0 1px 5px rgba(0,0,0,0.08);}
 .banner{background:linear-gradient(135deg,#1a0050,#6a1b9a);border-radius:16px;margin:10px 12px;padding:16px 18px;box-shadow:0 2px 8px rgba(74,20,140,0.35);}
@@ -48,7 +50,7 @@ main{padding-bottom:120px;}
 .btn-add-jugada:active{transform:scale(0.98);}
 .btn-add-jugada:disabled{background:var(--g400);cursor:not-allowed;transform:none;}
 .jugadas-section{margin:0 12px;margin-bottom:10px;}
-.jugada-item{display:flex;align-items:center;gap:10px;background:white;border-radius:12px;padding:11px 14px;margin-bottom:7px;box-shadow:0 1px 4px rgba(0,0,0,0.07);animation:pop 0.2s ease;}
+.jugada-item{display:flex;align-items:center;gap:10px;background:white;border-radius:12px;padding:11px 14px;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,0.07);animation:pop 0.2s ease;}
 .ji-num{font-size:11px;font-weight:700;color:var(--g600);white-space:nowrap;}
 .ji-nums{font-size:13px;font-weight:700;color:var(--blk);flex:1;}
 .ji-price{font-size:13px;font-weight:700;color:var(--pur);white-space:nowrap;}
@@ -70,8 +72,11 @@ main{padding-bottom:120px;}
   <div class="hdr-center">
     <div class="hdr-agency">La Esquina de Celina</div>
     <div class="hdr-game">BRINCO</div>
+    <div class="hdr-pozo">$1.500 por jugada</div>
   </div>
-  <div class="hdr-ph"></div>
+  <div class="hdr-img-wrap">
+    <img src="img-brinco.png" class="hdr-img" alt="" onerror="this.style.display='none'">
+  </div>
 </header>
 <main>
   <div class="banner">
@@ -126,13 +131,13 @@ function eliminarJugada(i){jugadas.splice(i,1);renderJugadas();updateTotal();upd
 function renderJugadas(){
   const sec=document.getElementById('jugadas-section');
   if(!jugadas.length){sec.innerHTML='';return;}
-  sec.innerHTML=jugadas.map((j,i)=>`<div class="jugada-item"><span class="ji-num">Jugada ${i+1}</span><span class="ji-nums">${j.nums.map(pad).join(' - ')}</span><span class="ji-price">${pesos(PRECIO)}</span><button class="ji-del" onclick="eliminarJugada(${i})">✕</button></div>`).join('');
+  sec.innerHTML=jugadas.map((j,i)=>`<div class="jugada-item"><span class="ji-num">🎫 Jugada ${i+1}</span><span class="ji-nums">${j.nums.map(pad).join(' - ')}</span><span class="ji-price">${pesos(PRECIO)}</span><button class="ji-del" onclick="eliminarJugada(${i})">✕</button></div>`).join('');
 }
 function updateTotal(){document.getElementById('total-val').textContent=jugadas.length?pesos(jugadas.length*PRECIO):'$0';}
 function updateWA(){document.getElementById('wa-btn').classList.toggle('ok',jugadas.length>0);}
 function enviarWA(){
   if(!jugadas.length)return;
-  const L=[`🎯 *LA ESQUINA DE CELINA*`,`_Brinco — Jugada recibida ✓_`,``,`🟣${SEP}🟣`,`🎯 *BRINCO*`,`🟣${SEP}🟣`,``];
+  const L=[`🍀 *LA ESQUINA DE CELINA*`,`_Brinco — Jugada recibida ✓_`,``,`🎰${SEP}🎰`,`🎰 *BRINCO*`,`🎰${SEP}🎰`,``];
   jugadas.forEach((j,i)=>{L.push(`  Jugada ${i+1}: ${j.nums.map(pad).join(' - ')}`);});
   L.push(``);L.push(`━━━━━━━━━━━━`);L.push(`💰 *TOTAL: ${pesos(jugadas.length*PRECIO)}*`);L.push(`━━━━━━━━━━━━`);
   window.open(`https://wa.me/${WA}?text=${encodeURIComponent(L.join('\n'))}`,'_blank');

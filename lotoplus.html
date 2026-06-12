@@ -13,13 +13,15 @@
 :root{--blue:#1565c0;--blue2:#1976d2;--bluep:#e3f2fd;--gold:#f9a825;--goldp:#fff8e1;--g100:#f5f5f5;--g200:#e0e0e0;--g400:#bdbdbd;--g600:#757575;--blk:#1a1a1a;--wht:#fff;--red:#c62828;}
 html{background:#eaf1fb;}
 body{font-family:'Poppins',sans-serif;background:#eaf1fb;color:var(--blk);min-height:100vh;-webkit-font-smoothing:antialiased;}
-.hdr{background:linear-gradient(135deg,#0d47a1,#1976d2);height:58px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,0.25);}
+.hdr{background:linear-gradient(135deg,#0d47a1,#1976d2);height:72px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,0.25);}
 .hdr-back{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,0.18);color:white;font-size:13px;font-weight:600;padding:8px 13px;border-radius:100px;text-decoration:none;}
 .hdr-back svg{width:14px;height:14px;}
 .hdr-center{text-align:center;}
 .hdr-agency{font-size:10px;font-weight:700;color:rgba(255,255,255,0.65);letter-spacing:0.08em;text-transform:uppercase;}
 .hdr-game{font-size:17px;font-weight:900;color:#ffd54f;font-style:italic;line-height:1;}
-.hdr-ph{width:80px;}
+.hdr-pozo{font-size:11px;font-weight:700;color:#ffd54f;margin-top:1px;}
+.hdr-img-wrap{width:46px;height:46px;flex-shrink:0;border-radius:10px;overflow:hidden;}
+.hdr-img-wrap img{width:100%;height:100%;object-fit:contain;background:rgba(255,255,255,0.1);border-radius:10px;}
 main{padding-bottom:120px;}
 .card{background:var(--wht);border-radius:16px;margin:10px 12px;overflow:hidden;box-shadow:0 1px 5px rgba(0,0,0,0.08);}
 .banner{background:linear-gradient(135deg,#0d47a1,#1976d2);border-radius:16px;margin:10px 12px;padding:15px 18px;box-shadow:0 2px 8px rgba(21,101,192,0.3);}
@@ -61,7 +63,7 @@ main{padding-bottom:120px;}
 .btn-add-jugada:active{transform:scale(0.98);}
 .btn-add-jugada:disabled{background:var(--g400);cursor:not-allowed;transform:none;}
 .jugadas-section{margin:0 12px;margin-bottom:10px;}
-.jugada-item{display:flex;align-items:center;gap:10px;background:white;border-radius:12px;padding:11px 14px;margin-bottom:7px;box-shadow:0 1px 4px rgba(0,0,0,0.07);animation:pop 0.2s ease;}
+.jugada-item{display:flex;align-items:center;gap:10px;background:white;border-radius:12px;padding:11px 14px;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,0.07);animation:pop 0.2s ease;}
 .ji-num{font-size:11px;font-weight:700;color:var(--g600);white-space:nowrap;}
 .ji-detail{flex:1;}
 .ji-nums{font-size:12px;font-weight:700;color:var(--blk);}
@@ -86,8 +88,11 @@ main{padding-bottom:120px;}
   <div class="hdr-center">
     <div class="hdr-agency">La Esquina de Celina</div>
     <div class="hdr-game">Loto Plus</div>
+    <div class="hdr-pozo" id="hdr-pozo"></div>
   </div>
-  <div class="hdr-ph"></div>
+  <div class="hdr-img-wrap">
+    <img src="img-lotoplus.png" class="hdr-img" alt="" onerror="this.style.display='none'">
+  </div>
 </header>
 <main>
   <div class="banner">
@@ -129,7 +134,7 @@ const pad=n=>n<10?'0'+n:''+n;const pesos=n=>'$'+parseInt(n).toLocaleString('es-A
 
 async function fetchPozo(){
   const el=document.getElementById('pozo-val');
-  try{const res=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent('https://www.loteriasantafe.gov.ar/index.php/resultados/loto-plus'),{signal:AbortSignal.timeout(8000)});const html=await res.text();const m=html.match(/\$([\d]{1,3}(?:\.\d{3}){2,})/);if(m){const n=parseInt(m[1].replace(/\./g,''));if(n>1000000){el.textContent=pesos(n);el.classList.remove('loading');return;}}throw new Error();}catch{el.textContent='Pozo acumulado millonario';el.classList.remove('loading');}
+  try{const res=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent('https://www.loteriasantafe.gov.ar/index.php/resultados/loto-plus'),{signal:AbortSignal.timeout(8000)});const html=await res.text();const m=html.match(/\$([\d]{1,3}(?:\.\d{3}){2,})/);if(m){const n=parseInt(m[1].replace(/\./g,''));if(n>1000000){el.textContent=pesos(n);el.classList.remove('loading');const hp=document.getElementById('hdr-pozo');if(hp)hp.textContent=pesos(n);return;}}throw new Error();}catch{el.textContent='Pozo acumulado';el.classList.remove('loading');}
 }
 function buildGrids(){
   const g=document.getElementById('num-grid');
@@ -164,13 +169,13 @@ function eliminarJugada(i){jugadas.splice(i,1);renderJugadas();updateTotal();upd
 function renderJugadas(){
   const sec=document.getElementById('jugadas-section');
   if(!jugadas.length){sec.innerHTML='';return;}
-  sec.innerHTML=jugadas.map((j,i)=>`<div class="jugada-item"><span class="ji-num">Jugada ${i+1}</span><div class="ji-detail"><div class="ji-nums">${j.nums.map(pad).join(' - ')}</div><div class="ji-jackpot">⚡ Jackpot: ${j.jackpot}</div></div><span class="ji-price">${pesos(PRECIO)}</span><button class="ji-del" onclick="eliminarJugada(${i})">✕</button></div>`).join('');
+  sec.innerHTML=jugadas.map((j,i)=>`<div class="jugada-item"><div class="ji-detail"><div style="font-size:11px;font-weight:700;color:var(--g600);line-height:1.3;">🎫 Jugada ${i+1}</div><div style="font-size:11px;font-weight:700;color:var(--gold);line-height:1.3;">⚡ Jackpot: ${j.jackpot}</div><div class="ji-nums" style="margin-top:4px;">${j.nums.map(pad).join(' - ')}</div></div><span class="ji-price">${pesos(PRECIO)}</span><button class="ji-del" onclick="eliminarJugada(${i})">✕</button></div>`).join('');
 }
 function updateTotal(){document.getElementById('total-val').textContent=jugadas.length?pesos(jugadas.length*PRECIO):'$0';}
 function updateWA(){document.getElementById('wa-btn').classList.toggle('ok',jugadas.length>0);}
 function enviarWA(){
   if(!jugadas.length)return;
-  const L=[`🔵 *LA ESQUINA DE CELINA*`,`_Loto Plus — Jugada recibida ✓_`,``,`🔵${SEP}🔵`,`🎯 *LOTO PLUS*`,`🔵${SEP}🔵`,``];
+  const L=[`🍀 *LA ESQUINA DE CELINA*`,`_Loto Plus — Jugada recibida ✓_`,``,`🎰${SEP}🎰`,`🎰 *LOTO PLUS*`,`🎰${SEP}🎰`,``];
   jugadas.forEach((j,i)=>{L.push(`  Jugada ${i+1}: ${j.nums.map(pad).join(' - ')} · Jackpot: ${j.jackpot}`);});
   L.push(``);L.push(`━━━━━━━━━━━━`);L.push(`💰 *TOTAL: ${pesos(jugadas.length*PRECIO)}*`);L.push(`━━━━━━━━━━━━`);
   window.open(`https://wa.me/${WA}?text=${encodeURIComponent(L.join('\n'))}`,'_blank');

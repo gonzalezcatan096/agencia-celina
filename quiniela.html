@@ -21,6 +21,8 @@ body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--blk);min-
 .hdr-agency{font-size:11px;font-weight:700;color:rgba(255,255,255,0.65);letter-spacing:0.06em;text-transform:uppercase;}
 .hdr-game{font-size:16px;font-weight:800;color:#ffd54f;letter-spacing:0.02em;line-height:1;}
 .hdr-ph{width:80px;}
+.hdr-img-wrap{width:42px;height:42px;flex-shrink:0;border-radius:8px;overflow:hidden;}
+.hdr-img-wrap img{width:100%;height:100%;object-fit:contain;}
 main{padding-bottom:150px;}
 
 .card{background:var(--wht);border-radius:16px;margin:10px 12px;overflow:hidden;box-shadow:0 1px 5px rgba(0,0,0,0.08);}
@@ -83,6 +85,14 @@ main{padding-bottom:150px;}
 .rdb-monto{display:flex;align-items:center;gap:8px;}
 .rdb-sign{font-size:20px;color:var(--g600);font-weight:300;}
 .rdb-note{font-size:11px;color:var(--g600);font-style:italic;margin-top:6px;}
+.btn-add-rdb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;border:none;border-radius:10px;background:rgba(26,60,126,0.12);color:var(--blue);font-family:'Poppins',sans-serif;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px;transition:all 0.15s;}
+.btn-add-rdb:disabled{background:var(--g100);color:var(--g400);cursor:not-allowed;}
+.btn-add-rdb:not(:disabled):active{transform:scale(0.98);}
+.rdb-item{display:flex;align-items:flex-start;gap:10px;background:var(--bluep);border-radius:10px;padding:10px 12px;margin:0 12px 8px;animation:fadeIn 0.2s ease;}
+.rdb-item-info{flex:1;}
+.rdb-item-nums{font-size:12px;font-weight:700;color:var(--blue);line-height:1.4;}
+.rdb-item-monto{font-size:13px;font-weight:800;color:var(--green);}
+.rdb-del{width:28px;height:28px;border-radius:50%;background:white;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--red);font-size:13px;flex-shrink:0;}
 
 input,select{-webkit-appearance:none;appearance:none;width:100%;border:2px solid var(--g200);border-radius:10px;padding:12px;font-family:'Poppins',sans-serif;font-size:16px;font-weight:600;color:var(--blk);background:white;outline:none;display:block;}
 input{text-align:center;}
@@ -147,7 +157,9 @@ input.shake,select.shake{border-color:var(--red)!important;animation:shk 0.4s ea
     <div class="hdr-agency">La Esquina de Celina</div>
     <div class="hdr-game">Quiniela</div>
   </div>
-  <div class="hdr-ph"></div>
+  <div class="hdr-img-wrap">
+    <img src="img-quiniela.png" alt="" onerror="this.style.display='none'">
+  </div>
 </header>
 <main>
   <div class="card">
@@ -187,8 +199,8 @@ input.shake,select.shake{border-color:var(--red)!important;animation:shk 0.4s ea
       <div class="rdb-cols">
         <div class="rdb-col">
           <div class="rdb-col-ttl">Número 1</div>
-          <input type="text" inputmode="numeric" pattern="[0-9]*" id="rdb-n1" placeholder="00" style="font-size:22px;margin-bottom:8px">
-          <select id="rdb-u1" onchange="actualizarPosicion2()" style="font-size:14px;padding:10px 28px 10px 10px">
+          <input type="text" inputmode="numeric" pattern="[0-9]*" id="rdb-n1" placeholder="00" style="font-size:22px;margin-bottom:8px" oninput="validarRdb()">
+          <select id="rdb-u1" onchange="actualizarPosicion2();validarRdb()" style="font-size:14px;padding:10px 28px 10px 10px">
             <option value="">Posición...</option>
             <option value="1">1°</option>
             <option value="5">5°</option>
@@ -198,15 +210,17 @@ input.shake,select.shake{border-color:var(--red)!important;animation:shk 0.4s ea
         </div>
         <div class="rdb-col">
           <div class="rdb-col-ttl">Número 2</div>
-          <input type="text" inputmode="numeric" pattern="[0-9]*" id="rdb-n2" placeholder="00" style="font-size:22px;margin-bottom:8px">
-          <select id="rdb-u2" style="font-size:14px;padding:10px 28px 10px 10px" disabled>
+          <input type="text" inputmode="numeric" pattern="[0-9]*" id="rdb-n2" placeholder="00" style="font-size:22px;margin-bottom:8px" oninput="validarRdb()">
+          <select id="rdb-u2" style="font-size:14px;padding:10px 28px 10px 10px" disabled onchange="validarRdb()">
             <option value="">Primero elegí posición 1</option>
           </select>
         </div>
       </div>
-      <div class="rdb-monto"><span class="rdb-sign">$</span><input type="text" inputmode="numeric" pattern="[0-9]*" id="rdb-monto" placeholder="Monto" style="text-align:right;font-size:18px" onfocus="unformatVal(this)" onblur="formatVal(this)"></div>
+      <div class="rdb-monto"><span class="rdb-sign">$</span><input type="text" inputmode="numeric" pattern="[0-9]*" id="rdb-monto" placeholder="Monto" style="text-align:right;font-size:18px" onfocus="unformatVal(this)" onblur="formatVal(this);validarRdb()" oninput="validarRdb()"></div>
       <div class="rdb-note">* Si posición 1 es 1°, posición 2 no puede ser también 1°</div>
+      <button class="btn-add-rdb" id="btn-add-rdb" onclick="agregarRedoblona()" disabled>🔗 Agregar redoblona</button>
     </div>
+    <div id="rdb-list"></div>
   </div>
 
   <div class="card">
@@ -261,7 +275,7 @@ const LOTERIAS=[
 ];
 const POSICIONES=[1,5,10,20];
 
-let selT=[],selL=[],jugadas=[],rdbOn=false;
+let selT=[],selL=[],jugadas=[],redoblonas=[],rdbOn=false;
 const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes();};
 const isFin=t=>nowMin()>=t.ch*60+t.cm;
 const avail=()=>TURNOS.filter(t=>!isFin(t));
@@ -332,6 +346,45 @@ function actualizarPosicion2(){
   });
 }
 
+function validarRdb(){
+  const n1=document.getElementById('rdb-n1').value;
+  const u1=document.getElementById('rdb-u1').value;
+  const n2=document.getElementById('rdb-n2').value;
+  const u2=document.getElementById('rdb-u2').value;
+  const rm=document.getElementById('rdb-monto').value;
+  const ok=n1&&u1&&n2&&u2&&rm&&parseInt(rm)>=50;
+  const btn=document.getElementById('btn-add-rdb');
+  if(btn)btn.disabled=!ok;
+}
+function agregarRedoblona(){
+  const n1=document.getElementById('rdb-n1').value;
+  const u1=document.getElementById('rdb-u1').value;
+  const n2=document.getElementById('rdb-n2').value;
+  const u2=document.getElementById('rdb-u2').value;
+  const rm=parseInt(document.getElementById('rdb-monto').value.replace(/\./g,''));
+  if(!n1||!u1||!n2||!u2||!rm)return;
+  redoblonas.push({n1,u1,n2,u2,monto:rm});
+  document.getElementById('rdb-n1').value='';
+  document.getElementById('rdb-u1').value='';
+  document.getElementById('rdb-n2').value='';
+  document.getElementById('rdb-u2').value='';
+  document.getElementById('rdb-monto').value='';
+  actualizarPosicion2();
+  renderRedoblonas();updateTotal();updatePreview();updateWA();
+}
+function eliminarRedoblona(i){redoblonas.splice(i,1);renderRedoblonas();updateTotal();updatePreview();updateWA();}
+function renderRedoblonas(){
+  const list=document.getElementById('rdb-list');
+  if(!redoblonas.length){list.innerHTML='';return;}
+  list.innerHTML=redoblonas.map((r,i)=>`
+    <div class="rdb-item">
+      <div class="rdb-item-info">
+        <div class="rdb-item-nums">🎫 Redoblona ${i+1}<br>Nro 1: ${r.n1.padStart(2,'0')} — Posición ${r.u1}° &nbsp;|&nbsp; Nro 2: ${r.n2.padStart(2,'0')} — Posición ${r.u2}°</div>
+        <div class="rdb-item-monto">💵 ${pesos(r.monto)}</div>
+      </div>
+      <button class="rdb-del" onclick="eliminarRedoblona(${i})">✕</button>
+    </div>`).join('');
+}
 function addJugada(){
   const numEl=document.getElementById('inp-num');
   const ubicEl=document.getElementById('inp-ubic');
@@ -359,9 +412,10 @@ function renderJugadas(){
 }
 function updateTotal(){
   const jSum=jugadas.reduce((s,j)=>s+j.val,0);
+  const rdbSum=redoblonas.reduce((s,r)=>s+r.monto,0);
   const tc=effT().length||(selT.length?1:0);
   const lc=effL().length||(selL.length?1:0);
-  const total=jSum*(tc||1)*(lc||1);
+  const total=jSum*(tc||1)*(lc||1)+rdbSum;
   document.getElementById('total-amt').textContent=pesos(total);
   const br=document.getElementById('breakdown');
   br.textContent=(tc>1||lc>1)?`(${tc} ${tc===1?'turno':'turnos'} × ${lc} ${lc===1?'lotería':'loterías'})`:'';
@@ -369,8 +423,8 @@ function updateTotal(){
 function canSend(){
   if(!selT.length||!selL.length)return false;
   const hasJ=jugadas.length>0;
-  const rdbOk=rdbOn&&document.getElementById('rdb-n1').value&&document.getElementById('rdb-u1').value&&document.getElementById('rdb-n2').value&&document.getElementById('rdb-u2').value&&document.getElementById('rdb-monto').value;
-  return hasJ||rdbOk;
+  const hasRdb=redoblonas.length>0;
+  return hasJ||hasRdb;
 }
 function updateWA(){
   const ok=canSend();
@@ -391,15 +445,17 @@ function buildMsgLines(){
     if(todas){L.push('  📌 *TODAS LAS LOTERÍAS*');jugadas.forEach(j=>L.push(`    › ${pad(j.num)} — ${j.ubic} — ${pesos(j.val)}`));}
     else{ls.forEach((l,li)=>{if(li>0)L.push('');L.push(`  📌 *${l.num} - ${l.label.toUpperCase()}*`);jugadas.forEach(j=>L.push(`    › ${pad(j.num)} — ${j.ubic} — ${pesos(j.val)}`));});}
   };
-  if(isTodos){L.push(`🟢${SEP}🟢`);L.push('⏰ *TODOS LOS TURNOS*');L.push(`🟢${SEP}🟢`);L.push('');addLots(eL,isTodas);}
+  if(isTodos){L.push(`🎰${SEP}🎰`);L.push('⏰ *TODOS LOS TURNOS*');L.push(`🎰${SEP}🎰`);L.push('');addLots(eL,isTodas);}
   else{eT.forEach((t,ti)=>{if(ti>0){L.push('');L.push('');}L.push(`${t.emoji}${SEP}${t.emoji}`);L.push(`⏰ *${t.label.toUpperCase()} · ${t.hora}*`);L.push(`${t.emoji}${SEP}${t.emoji}`);L.push('');addLots(eL,isTodas);});}
-  if(rdbOn){
-    const n1=document.getElementById('rdb-n1').value;
-    const u1=document.getElementById('rdb-u1').value;
-    const n2=document.getElementById('rdb-n2').value;
-    const u2=document.getElementById('rdb-u2').value;
-    const rm=document.getElementById('rdb-monto').value;
-    if(n1&&n2&&rm){L.push('');L.push('');L.push(`🔗${SEP}🔗`);L.push('🎯 *REDOBLONA*');L.push(`🔗${SEP}🔗`);L.push('');L.push(`  Nro 1: ${pad(n1)} — Posición ${u1}°`);L.push(`  Nro 2: ${pad(n2)} — Posición ${u2}°`);L.push(`  💵 Monto: ${pesos(rm)}`);}
+  if(redoblonas.length>0){
+    L.push('');L.push('');L.push(`🔗${SEP}🔗`);L.push('🎰 *REDOBLONAS*');L.push(`🔗${SEP}🔗`);
+    redoblonas.forEach((r,i)=>{
+      L.push('');
+      L.push(`  🎫 Redoblona ${i+1}:`);
+      L.push(`  Nro 1: ${pad(r.n1)} — Posición ${r.u1}°`);
+      L.push(`  Nro 2: ${pad(r.n2)} — Posición ${r.u2}°`);
+      L.push(`  💵 Monto: ${pesos(r.monto)}`);
+    });
   }
   const jSum=jugadas.reduce((s,j)=>s+j.val,0);
   const tc=effT().length||1;const lc=eL.length||1;const total=jSum*tc*lc;
