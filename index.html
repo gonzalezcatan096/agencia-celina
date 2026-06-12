@@ -4,145 +4,145 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#1a5c2a">
+<meta name="theme-color" content="#060d1f">
 <title>La Esquina de Celina</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-body { font-family:'DM Sans',sans-serif; background:#111; min-height:100vh; -webkit-font-smoothing:antialiased; }
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Poppins',sans-serif;background:#060d1f;min-height:100vh;-webkit-font-smoothing:antialiased;}
 
-/* HEADER */
-.hero { padding:32px 16px 16px; text-align:center; }
-.logo-wrap { width:80px; height:80px; border-radius:20px; background:rgba(255,255,255,0.12); border:2px solid rgba(255,255,255,0.18); margin:0 auto 14px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
-.logo-wrap img { width:100%; height:100%; object-fit:cover; }
-.logo-fb { font-family:'Bebas Neue',sans-serif; font-size:2rem; color:#a5d6a7; }
-h1 { font-family:'Bebas Neue',sans-serif; font-size:2.4rem; color:white; letter-spacing:0.04em; line-height:0.95; }
-h1 span { color:#ffd54f; }
-.subtitle { font-size:11px; color:rgba(255,255,255,0.5); margin-top:5px; letter-spacing:0.1em; text-transform:uppercase; }
+.hero{padding:28px 16px 10px;text-align:center;}
+.logo-wrap{width:90px;height:90px;border-radius:50%;border:3px solid rgba(255,255,255,0.25);margin:0 auto 12px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:rgba(255,255,255,0.08);}
+.logo-wrap img{width:100%;height:100%;object-fit:cover;}
+.logo-fb{font-size:2rem;font-weight:900;color:#a5d6a7;}
+h1{font-family:'Poppins',sans-serif;font-size:1.9rem;font-weight:900;color:white;letter-spacing:-0.01em;line-height:1.05;}
+h1 span{color:#ffd54f;}
+.subtitle{font-size:11px;color:rgba(255,255,255,0.45);margin-top:4px;letter-spacing:0.12em;text-transform:uppercase;}
 
-/* CARDS */
-.cards { padding:8px 12px 80px; }
-.section-lbl { font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.4); margin-bottom:12px; padding-left:2px; }
+.cards{padding:10px 12px 100px;}
+.section-lbl{font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:10px;padding-left:2px;}
 
-.game-card {
-  position:relative; border-radius:18px; margin-bottom:12px;
-  height:170px; overflow:hidden; display:flex; flex-direction:column;
-  justify-content:flex-end; padding:16px; text-decoration:none;
-  box-shadow:0 4px 16px rgba(0,0,0,0.4);
-}
-.game-card:active { transform:scale(0.98); }
+.game-card{position:relative;border-radius:20px;margin-bottom:11px;height:160px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:14px 16px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,0.5);transition:transform 0.1s;}
+.game-card:active{transform:scale(0.975);}
+.card-q  {background:linear-gradient(130deg,#1a5c2a,#2e7d32,#388e3c);}
+.card-q6 {background:linear-gradient(130deg,#bf360c,#e65100,#f57c00);}
+.card-lp {background:linear-gradient(130deg,#4a0404,#b71c1c,#c62828);}
+.card-qp {background:linear-gradient(130deg,#003020,#1b5e20,#2e7d32);}
+.card-br {background:linear-gradient(130deg,#1a0050,#4a148c,#6a1b9a);}
+.card-l5 {background:linear-gradient(130deg,#002020,#004d40,#00695c);}
 
-/* ---- QUINIELA ---- */
-.card-quiniela { background:linear-gradient(135deg,#1a5c2a 0%,#2e7d32 50%,#43a047 100%); }
-/* ---- QUINI 6 ---- */
-.card-quini6 { background:linear-gradient(135deg,#bf360c 0%,#e65100 50%,#f57c00 100%); }
-/* ---- LOTO PLUS ---- */
-.card-lotoplus { background:linear-gradient(135deg,#4a0000 0%,#b71c1c 50%,#c62828 100%); }
-/* ---- QUINIELA PLUS ---- */
-.card-quinielaplus { background:linear-gradient(135deg,#003300 0%,#1a5c2a 50%,#2e7d32 100%); }
+.balls{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+.ball{position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-weight:800;color:rgba(255,255,255,0.92);animation:rise linear infinite;opacity:0;text-shadow:0 1px 2px rgba(0,0,0,0.4);}
+@keyframes rise{0%{transform:translateY(170px) rotate(0deg);opacity:0;}8%{opacity:.85;}92%{opacity:.85;}100%{transform:translateY(-30px) rotate(360deg);opacity:0;}}
 
-/* BALLS ANIMATION */
-.balls { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
-.ball {
-  position:absolute; border-radius:50%;
-  display:flex; align-items:center; justify-content:center;
-  font-weight:800; color:rgba(255,255,255,0.9);
-  box-shadow:inset -2px -2px 4px rgba(0,0,0,0.3), inset 2px 2px 4px rgba(255,255,255,0.3);
-  animation:rise linear infinite;
-  opacity:0;
-}
-@keyframes rise {
-  0%   { transform:translateY(180px) rotate(0deg);   opacity:0; }
-  8%   { opacity:0.85; }
-  92%  { opacity:0.85; }
-  100% { transform:translateY(-40px) rotate(360deg); opacity:0; }
-}
+.gc-img{position:absolute;right:0;bottom:0;height:92%;width:auto;object-fit:contain;object-position:bottom right;opacity:.88;pointer-events:none;filter:drop-shadow(-4px 0 12px rgba(0,0,0,0.3));}
 
-/* CARD CONTENT */
-.gc-tag { font-size:10px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.75); margin-bottom:4px; }
-.gc-name { font-family:'Bebas Neue',sans-serif; font-size:2rem; color:white; letter-spacing:0.04em; line-height:1; }
-.gc-name em { color:#ffd54f; font-style:normal; }
-.gc-info { font-size:22px; font-weight:700; color:white; line-height:1; margin-top:2px; }
-.gc-info.loading { font-size:14px; color:rgba(255,255,255,0.6); }
-.gc-sub { font-size:11px; color:rgba(255,255,255,0.65); margin-top:3px; }
-.gc-row { display:flex; align-items:flex-end; justify-content:space-between; }
-.gc-btn {
-  background:rgba(255,255,255,0.22); color:white;
-  font-family:'DM Sans',sans-serif; font-size:14px; font-weight:700;
-  padding:10px 18px; border-radius:100px; border:1.5px solid rgba(255,255,255,0.35);
-  backdrop-filter:blur(4px); white-space:nowrap; flex-shrink:0;
-}
+.gc-row{display:flex;align-items:flex-end;justify-content:space-between;position:relative;z-index:2;}
+.gc-left{}
+.gc-tag{font-size:9px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.72);margin-bottom:3px;}
+.gc-name{font-family:'Poppins',sans-serif;font-size:2.1rem;font-weight:900;color:white;letter-spacing:-0.01em;line-height:1;text-transform:uppercase;text-shadow:0 2px 8px rgba(0,0,0,0.35);}
+.gc-info{font-size:14px;font-weight:700;color:white;line-height:1;margin-top:1px;}
+.gc-info.loading{font-size:12px;color:rgba(255,255,255,0.6);}
+.gc-sub{font-size:10px;color:rgba(255,255,255,0.65);margin-top:3px;}
+.gc-btn{background:rgba(255,255,255,0.2);color:white;font-family:'Poppins',sans-serif;font-size:13px;font-weight:700;padding:10px 16px;border-radius:100px;border:1.5px solid rgba(255,255,255,0.35);backdrop-filter:blur(4px);white-space:nowrap;flex-shrink:0;margin-left:10px;}
 
-/* WA */
-.wa-fixed { position:fixed; bottom:20px; left:12px; right:12px; z-index:50; }
-.wa-btn { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; padding:16px; border-radius:16px; background:#25d366; color:white; font-family:'DM Sans',sans-serif; font-size:15px; font-weight:700; text-decoration:none; box-shadow:0 4px 16px rgba(37,211,102,0.4); }
-.wa-btn svg { width:22px; height:22px; flex-shrink:0; }
-
-.footer { text-align:center; padding:0 16px 100px; }
-.footer-text { font-size:11px; color:rgba(255,255,255,0.25); letter-spacing:0.04em; }
+.wa-fixed{position:fixed;bottom:16px;left:12px;right:12px;z-index:50;}
+.wa-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px;border-radius:16px;background:#25d366;color:white;font-family:'Poppins',sans-serif;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,0.45);}
+.wa-btn svg{width:22px;height:22px;flex-shrink:0;}
+.footer{text-align:center;padding:0 16px 100px;}
+.footer-text{font-size:10px;color:rgba(255,255,255,0.22);letter-spacing:0.04em;}
 </style>
 </head>
 <body>
-
 <div class="hero">
   <div class="logo-wrap">
-    <img src="logo.png" alt="Logo" onerror="this.parentElement.innerHTML='<div class=logo-fb>LC</div>'">
+    <img src="grillo.png" alt="Grillo" onerror="this.parentElement.innerHTML='<div class=logo-fb>🍀</div>'">
   </div>
   <h1>La Esquina<br><span>de Celina</span></h1>
   <p class="subtitle">Agencia de Lotería · Buenos Aires</p>
 </div>
-
 <div class="cards">
   <div class="section-lbl">¿A qué querés jugar?</div>
 
-  <!-- QUINIELA -->
-  <a href="quiniela.html" class="game-card card-quiniela">
-    <div class="balls" id="balls-q"></div>
+  <a href="quiniela.html" class="game-card card-q">
+    <div class="balls" id="bq"></div>
+    <img src="img-quiniela.png" class="gc-img" alt="" onerror="this.style.display='none'">
     <div class="gc-row">
-      <div>
-        <div class="gc-tag">🍀 Quiniela · próximo sorteo</div>
-        <div class="gc-name" id="q-turno-name">Cargando...</div>
-        <div class="gc-sub" id="q-turno-hora">5 sorteos diarios · Lunes a Sábado</div>
+      <div class="gc-left">
+        <div class="gc-tag">🍀 Próximo sorteo</div>
+        <div class="gc-name" id="q-name">Quiniela</div>
+        <div class="gc-sub" id="q-hora">5 sorteos diarios · Lunes a Sábado</div>
       </div>
       <div class="gc-btn">Jugar ›</div>
     </div>
   </a>
 
-  <!-- QUINI 6 -->
-  <a href="quini6.html" class="game-card card-quini6">
-    <div class="balls" id="balls-q6"></div>
+  <a href="quini6.html" class="game-card card-q6">
+    <div class="balls" id="bq6"></div>
+    <img src="img-quini6.png" class="gc-img" alt="" onerror="this.style.display='none'">
     <div class="gc-row">
-      <div>
-        <div class="gc-tag">⭐ Quini <em>6</em> · pozo acumulado</div>
-        <div class="gc-info loading" id="q6-pozo">Cargando...</div>
-        <div class="gc-sub">Sorteo: Miércoles y Domingos</div>
+      <div class="gc-left">
+        <div class="gc-tag">⭐ Pozo acumulado</div>
+        <div class="gc-name">Quini 6</div>
+        <div class="gc-info loading" id="q6-p">Cargando...</div>
+        <div class="gc-sub">Miércoles y Domingos</div>
       </div>
       <div class="gc-btn">Jugar ›</div>
     </div>
   </a>
 
-  <!-- LOTO PLUS -->
-  <a href="lotoplus.html" class="game-card card-lotoplus">
-    <div class="balls" id="balls-lp"></div>
+  <a href="lotoplus.html" class="game-card card-lp">
+    <div class="balls" id="blp"></div>
+    <img src="img-lotoplus.png" class="gc-img" alt="" onerror="this.style.display='none'">
     <div class="gc-row">
-      <div>
-        <div class="gc-tag">🔵 Loto Plus · pozo acumulado</div>
-        <div class="gc-info loading" id="lp-pozo">Cargando...</div>
-        <div class="gc-sub">Sorteo: Martes y Viernes</div>
+      <div class="gc-left">
+        <div class="gc-tag">🔵 Pozo acumulado</div>
+        <div class="gc-name">Loto Plus</div>
+        <div class="gc-info loading" id="lp-p">Cargando...</div>
+        <div class="gc-sub">Martes y Viernes</div>
       </div>
       <div class="gc-btn">Jugar ›</div>
     </div>
   </a>
 
-  <!-- QUINIELA PLUS -->
-  <a href="quinielaplus.html" class="game-card card-quinielaplus">
-    <div class="balls" id="balls-qp"></div>
+  <a href="quinielaplus.html" class="game-card card-qp">
+    <div class="balls" id="bqp"></div>
+    <img src="img-quinielaplus.png" class="gc-img" alt="" onerror="this.style.display='none'">
     <div class="gc-row">
-      <div>
-        <div class="gc-tag">🎰 Quiniela Plus · pozo acumulado</div>
+      <div class="gc-left">
+        <div class="gc-tag">🎰 Pozo acumulado</div>
+        <div class="gc-name" style="font-size:1.5rem">Quiniela Plus</div>
         <div class="gc-info">+$60 millones</div>
-        <div class="gc-sub">Sorteo: Lunes a Sábado · Nocturna</div>
+        <div class="gc-sub">Nocturna · Lunes a Sábado</div>
+      </div>
+      <div class="gc-btn">Jugar ›</div>
+    </div>
+  </a>
+
+  <a href="brinco.html" class="game-card card-br">
+    <div class="balls" id="bbr"></div>
+    <img src="img-brinco.png" class="gc-img" alt="" onerror="this.style.display='none'">
+    <div class="gc-row">
+      <div class="gc-left">
+        <div class="gc-tag">🎯 6 números · 00 al 39</div>
+        <div class="gc-name">Brinco</div>
+        <div class="gc-info">$1.500 por jugada</div>
+        <div class="gc-sub">Miércoles y Domingos</div>
+      </div>
+      <div class="gc-btn">Jugar ›</div>
+    </div>
+  </a>
+
+  <a href="loto5.html" class="game-card card-l5">
+    <div class="balls" id="bl5"></div>
+    <img src="img-loto5.png" class="gc-img" alt="" onerror="this.style.display='none'">
+    <div class="gc-row">
+      <div class="gc-left">
+        <div class="gc-tag">🎱 5 números · 00 al 36</div>
+        <div class="gc-name">Loto 5</div>
+        <div class="gc-info">$1.000 por jugada</div>
+        <div class="gc-sub">Lunes a Sábado</div>
       </div>
       <div class="gc-btn">Jugar ›</div>
     </div>
@@ -155,71 +155,53 @@ h1 span { color:#ffd54f; }
     Consultar por WhatsApp
   </a>
 </div>
-
 <div class="footer"><div class="footer-text">+18 · El juego en exceso es perjudicial para la salud</div></div>
 
 <script>
-// ── BOLAS ANIMADAS ──
-function makeBalls(containerId, colors, numbers) {
-  const c = document.getElementById(containerId);
-  if (!c) return;
-  numbers.forEach((num, i) => {
-    const b = document.createElement('div');
-    b.className = 'ball';
-    const size = 28 + Math.random() * 20;
-    const delay = i * 1.1 + Math.random() * 0.5;
-    const dur = 4 + Math.random() * 3;
-    const right = 5 + Math.random() * 55;
-    b.style.cssText = `width:${size}px;height:${size}px;font-size:${size*0.35}px;right:${right}%;background:${colors[i%colors.length]};animation-duration:${dur}s;animation-delay:${delay}s;`;
-    b.textContent = num;
-    c.appendChild(b);
+function makeBalls(id,colors,nums){
+  const c=document.getElementById(id);if(!c)return;
+  nums.forEach((n,i)=>{
+    const b=document.createElement('div');b.className='ball';
+    const s=26+Math.random()*18,d=i*1.1+Math.random()*0.8,dur=4+Math.random()*3,r=4+Math.random()*52;
+    b.style.cssText=`width:${s}px;height:${s}px;font-size:${s*.34}px;right:${r}%;background:${colors[i%colors.length]};animation-duration:${dur}s;animation-delay:${d}s;`;
+    b.textContent=n;c.appendChild(b);
   });
 }
+makeBalls('bq', ['#ffd54f','#ef5350','#42a5f5','#66bb6a','#ff8a65'],[7,23,15,8,42,31]);
+makeBalls('bq6',['#fff176','#ffcc02','#ffe082','#ffd54f'],[6,18,33,5,41,27]);
+makeBalls('blp', ['#ef9a9a','#ef5350','#ffcc02','#ff8a65'],[4,19,37,11,28]);
+makeBalls('bqp',['#a5d6a7','#ffd54f','#80cbc4','#c5e1a5'],[55,12,88,34,71]);
+makeBalls('bbr',['#ce93d8','#ba68c8','#e040fb','#f3e5f5'],[8,22,15,31,6,39]);
+makeBalls('bl5',['#80cbc4','#4db6ac','#26a69a','#b2dfdb'],[3,17,29,9,36]);
 
-makeBalls('balls-q',  ['#ffd54f','#ef5350','#42a5f5','#66bb6a','#ff8a65'], [7,23,15,8,42,31]);
-makeBalls('balls-q6', ['#fff176','#ffcc02','#ffe082','#ffd54f','#fffde7'],  [6,18,33,5,41,27]);
-makeBalls('balls-lp', ['#ef9a9a','#ef5350','#ffcc02','#ff8a65','#ffe082'], [4,19,37,11,28,44]);
-makeBalls('balls-qp', ['#a5d6a7','#ffd54f','#80cbc4','#c5e1a5','#fff176'], [55,12,88,34,71,06]);
-
-// ── PRÓXIMO SORTEO QUINIELA ──
-const TURNOS = [
-  { label:'La Previa', hora:'10:15', ch:10, cm:0 },
-  { label:'Primera',   hora:'12:00', ch:11, cm:45 },
-  { label:'Matutina',  hora:'15:00', ch:14, cm:45 },
-  { label:'Vespertina',hora:'18:00', ch:17, cm:45 },
-  { label:'Nocturna',  hora:'21:00', ch:20, cm:45 },
+const TURNOS=[
+  {label:'La Previa',hora:'10:15',ch:10,cm:0},
+  {label:'Primera',hora:'12:00',ch:11,cm:45},
+  {label:'Matutina',hora:'15:00',ch:14,cm:45},
+  {label:'Vespertina',hora:'18:00',ch:17,cm:45},
+  {label:'Nocturna',hora:'21:00',ch:20,cm:45},
 ];
-function setProxTurno() {
-  const d = new Date();
-  const now = d.getHours()*60 + d.getMinutes();
-  const next = TURNOS.find(t => now < t.ch*60+t.cm);
-  const nameEl = document.getElementById('q-turno-name');
-  const horaEl = document.getElementById('q-turno-hora');
-  if (next) { nameEl.textContent = next.label; horaEl.textContent = next.hora + ' hs'; }
-  else { nameEl.textContent = 'Mañana'; horaEl.textContent = '5 sorteos diarios · Lunes a Sábado'; }
+function setTurno(){
+  const d=new Date(),now=d.getHours()*60+d.getMinutes();
+  const next=TURNOS.find(t=>now<t.ch*60+t.cm);
+  const ne=document.getElementById('q-name'),he=document.getElementById('q-hora');
+  if(next){ne.textContent=next.label;he.textContent=next.hora+' hs';}
+  else{ne.textContent='Quiniela';he.textContent='5 sorteos diarios · Lunes a Sábado';}
 }
-setProxTurno();
+setTurno();
 
-// ── POZOS ──
-async function fetchPozoForCard(elId, url) {
-  const el = document.getElementById(elId);
-  try {
-    const res = await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(url), {signal:AbortSignal.timeout(7000)});
-    const html = await res.text();
-    const m = html.match(/\$([\d]{1,3}(?:\.\d{3}){2,})/);
-    if (m) {
-      const n = parseInt(m[1].replace(/\./g,''));
-      if (n > 1000000) {
-        const mills = (n/1000000).toFixed(0);
-        el.textContent = '$'+parseInt(mills).toLocaleString('es-AR')+' millones';
-        el.classList.remove('loading'); return;
-      }
-    }
+async function fetchPozo(elId,url){
+  const el=document.getElementById(elId);
+  try{
+    const res=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(url),{signal:AbortSignal.timeout(7000)});
+    const html=await res.text();
+    const m=html.match(/\$([\d]{1,3}(?:\.\d{3}){2,})/);
+    if(m){const n=parseInt(m[1].replace(/\./g,''));if(n>1000000){el.textContent='$'+(n/1000000).toFixed(0)+' millones';el.classList.remove('loading');return;}}
     throw new Error();
-  } catch { el.textContent = 'Pozo acumulado'; el.classList.remove('loading'); }
+  }catch{el.textContent='Pozo acumulado';el.classList.remove('loading');}
 }
-fetchPozoForCard('q6-pozo', 'https://www.loteriasantafe.gov.ar/index.php/resultados/quini-6');
-fetchPozoForCard('lp-pozo', 'https://www.loteriasantafe.gov.ar/index.php/resultados/loto-plus');
+fetchPozo('q6-p','https://www.loteriasantafe.gov.ar/index.php/resultados/quini-6');
+fetchPozo('lp-p','https://www.loteriasantafe.gov.ar/index.php/resultados/loto-plus');
 </script>
 </body>
 </html>
